@@ -3,8 +3,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Smartphone, Wifi } from "lucide-react";
-import LipaLogo from "../assets/lipa-na-mpesa.png"; 
+import { Smartphone } from "lucide-react";
+import LipaLogo from "../assets/lipa-na-mpesa.png";
 
 interface PhoneModalProps {
   isOpen: boolean;
@@ -39,77 +39,72 @@ export const PhoneModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md animate-scale-in">
-        <DialogHeader className="flex flex-col items-center">
-          
-
-          {/* Lipa na M-PESA Logo */}
-          <div className="mt-2">
+      <DialogContent className="sm:max-w-md rounded-xl p-6">
+        <DialogHeader className="space-y-4 text-left">
+          <div>
             <img
               src={LipaLogo}
-              alt="Lipa na M-PESA"
-              width={160}
-              height={40}
+              alt="Lipa na M-Pesa"
+              width={132}
+              height={34}
               className="object-contain"
             />
           </div>
-          <br></br>
-          <DialogTitle className="flex items-center gap-2 text-primary">
-            <Wifi className="h-5 w-5" />
-            Complete Your WiFi Purchase
+          <DialogTitle className="text-xl font-bold text-foreground">
+            Confirm your purchase
           </DialogTitle>
         </DialogHeader>
 
         {selectedPackage && (
-          <div className="bg-accent rounded-lg p-4 mb-4">
-            <div className="flex justify-between items-center">
-              <span className="font-medium text-accent-foreground">
-                {selectedPackage.duration}
-              </span>
-              <span className="font-bold text-primary text-lg">
-                Ksh {selectedPackage.price}
-              </span>
+          <div className="my-5 flex items-center justify-between rounded-lg border border-border bg-muted/40 px-4 py-3">
+            <div>
+              <p className="text-xs text-muted-foreground">Selected plan</p>
+              <p className="mt-0.5 font-semibold text-foreground">{selectedPackage.duration} access</p>
             </div>
+            <p className="text-lg font-bold text-foreground">Ksh {selectedPackage.price}</p>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="phone" className="flex items-center gap-2">
-              <Smartphone className="h-4 w-4" />
-              Phone Number
+            <Label htmlFor="phone" className="text-sm font-medium">
+              M-Pesa phone number
             </Label>
-            <Input
-              id="phone"
-              type="tel"
-              placeholder="07XX XXX XXX"
-              value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
-              disabled={isLoading}
-              className="transition-all duration-200 focus:ring-primary/20"
-              required
-            />
-            <p className="text-sm text-muted-foreground">
-              Enter your M-Pesa number to complete payment
+            <div className="relative">
+              <Smartphone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                id="phone"
+                type="tel"
+                inputMode="tel"
+                placeholder="07XX XXX XXX"
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+                disabled={isLoading}
+                className="h-11 pl-10"
+                required
+              />
+            </div>
+            <p className="text-xs text-muted-foreground">
+              We’ll send a secure payment request to this number.
             </p>
           </div>
 
-          <div className="flex gap-3 pt-4">
+          <div className="flex gap-3 pt-2">
             <Button
               type="button"
               variant="outline"
               onClick={handleClose}
               disabled={isLoading}
-              className="flex-1"
+              className="h-11 flex-1"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={!phoneNumber.trim() || isLoading}
-              className="flex-1 bg-wifi-gradient hover:opacity-90 shadow-wifi"
+              className="h-11 flex-1 bg-primary font-semibold text-primary-foreground shadow-none"
             >
-              {isLoading ? "Processing..." : "Pay Now"}
+              {isLoading ? "Processing…" : "Pay now"}
             </Button>
           </div>
         </form>

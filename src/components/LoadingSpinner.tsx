@@ -1,30 +1,28 @@
-import { Wifi, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
-export const LoadingSpinner = () => {
+interface LoadingSpinnerProps {
+  package: { duration: string; price: number } | null;
+}
+
+export const LoadingSpinner = ({ package: selectedPackage }: LoadingSpinnerProps) => {
   return (
-    <div className="fixed inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in">
-      <div className="text-center p-8">
-        <div className="relative mb-6">
-          <div className="animate-pulse-glow">
-            <Wifi className="h-16 w-16 text-primary mx-auto" />
-          </div>
-          <Loader2 className="h-8 w-8 text-primary-light animate-spin-slow absolute -bottom-2 -right-2" />
-        </div>
-        
-        <h3 className="text-xl font-semibold text-foreground mb-2">
-          Processing Payment
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 p-5 backdrop-blur-sm">
+      <div className="w-full max-w-sm rounded-xl border border-border bg-card p-7 text-center shadow-lg">
+        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
+
+        <h3 className="mt-5 text-lg font-bold text-foreground">
+          Processing M-Pesa payment
         </h3>
-        <p className="text-muted-foreground">
-          Please wait while we confirm your payment...
+
+        {selectedPackage && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {selectedPackage.duration} access · Ksh {selectedPackage.price}
+          </p>
+        )}
+
+        <p className="mt-4 text-xs text-muted-foreground">
+          Keep this window open while we confirm the transaction.
         </p>
-        
-        <div className="flex justify-center mt-4">
-          <div className="flex space-x-1">
-            <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-            <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-            <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-          </div>
-        </div>
       </div>
     </div>
   );

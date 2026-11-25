@@ -1,6 +1,5 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Wifi, Clock } from "lucide-react";
 
 interface PackageCardProps {
   duration: string;
@@ -11,44 +10,36 @@ interface PackageCardProps {
 
 export const PackageCard = ({ duration, price, isPopular = false, onSelect }: PackageCardProps) => {
   return (
-    <Card 
-      className={`
-        relative p-6 transition-all duration-300 cursor-pointer
-        bg-card border-border hover:border-primary/30
-        shadow-wifi hover:shadow-wifi-hover transform hover:-translate-y-1
-        ${isPopular ? 'ring-2 ring-primary/20 animate-pulse-glow' : ''}
-      `}
-      onClick={onSelect}
+    <Card
+      className={`relative flex min-h-52 flex-col rounded-xl p-5 transition-colors duration-200 ${
+        isPopular
+          ? "border-primary/50 bg-blue-50/50"
+          : "border-border bg-card hover:border-primary/40"
+      }`}
     >
       {isPopular && (
-        <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-          <span className="bg-wifi-gradient text-primary-foreground px-3 py-1 rounded-full text-sm font-semibold shadow-wifi">
-            Popular
-          </span>
-        </div>
+        <span className="absolute right-4 top-4 rounded-md bg-primary px-2 py-1 text-[11px] font-bold uppercase tracking-wide text-primary-foreground">
+          Most popular
+        </span>
       )}
-      
-      <div className="text-center">
-        <div className="flex justify-center mb-4">
-          <div className="p-3 bg-primary/10 rounded-full">
-            <Wifi className="h-8 w-8 text-primary" />
-          </div>
+
+      <div className="mb-8">
+        <p className="text-sm font-medium text-muted-foreground">WiFi access</p>
+        <h2 className="mt-1 text-xl font-bold text-foreground">{duration}</h2>
+      </div>
+
+      <div className="mt-auto">
+        <div className="mb-5 flex items-end gap-1">
+          <span className="pb-1 text-sm font-semibold text-muted-foreground">Ksh</span>
+          <span className="text-4xl font-bold tracking-tight text-foreground">{price}</span>
         </div>
-        
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <Clock className="h-4 w-4 text-muted-foreground" />
-          <h3 className="text-xl font-bold text-foreground">{duration}</h3>
-        </div>
-        
-        <div className="mb-6">
-          <span className="text-3xl font-bold text-primary">Ksh {price}</span>
-        </div>
-        
-        <Button 
-          className="w-full bg-wifi-gradient hover:opacity-90 transition-all duration-300 shadow-wifi font-semibold"
-          size="lg"
+
+        <Button
+          type="button"
+          onClick={onSelect}
+          className="h-11 w-full rounded-lg bg-primary font-semibold text-primary-foreground shadow-none hover:bg-primary/90"
         >
-          Select Plan
+          Select plan
         </Button>
       </div>
     </Card>
